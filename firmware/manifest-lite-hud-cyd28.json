@@ -26,8 +26,8 @@
     {
       "file": "1.0.0-lite-hud-cyd28/app.bin",
       "address": "0x10000",
-      "size": 2067328,
-      "sha256": "ba2b92ae5ef6bb2fffdbb43a168ae66e614f3826aac831972e03b34b5d4bcf54",
+      "size": 2068960,
+      "sha256": "f2c8a16382b8cabbe2b1a76751e7ec944d8ef106d599d4e2dbd84b7ada8b20f7",
       "update": true
     }
   ]

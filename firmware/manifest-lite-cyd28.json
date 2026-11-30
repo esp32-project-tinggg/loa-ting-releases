@@ -26,8 +26,8 @@
     {
       "file": "1.0.0-lite-cyd28/app.bin",
       "address": "0x10000",
-      "size": 2121328,
-      "sha256": "1737f403aa2ebf753ff9d117080aa5518b87cb354e9413572bea9e3e894af9e3",
+      "size": 2148784,
+      "sha256": "6ef65485464e97929e2c130cba0b931e26e74c9f4d6985009d6700169b8628c6",
       "update": true
     }
   ]
