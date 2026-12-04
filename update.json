@@ -1,9 +1,9 @@
 {
-  "version": "1.9.3",
-  "url": "https://github.com/small-project-mmo/loa-ting-releases/releases/download/v1.9.3/loa-ting-1.9.3.bin",
-  "size": 3231424,
+  "version": "2.0.0",
+  "url": "https://github.com/small-project-mmo/loa-ting-releases/releases/download/v2.0.0/loa-ting-es3c28p-2.8in-2.0.0.bin",
+  "size": 3382176,
   "notes": {
-    "vi": "Mất kết nối máy chủ trợ lý: loa tự nối lại sau 5–30 giây, không còn bỏ cuộc sau vài lần. Loa dùng làm HUD ô tô: đừng cập nhật, nạp bản HUD ở tinggg.app/flash.",
-    "en": "Lost the assistant's server: the speaker reconnects every 5–30 s and never gives up. Car HUD speaker: don't update, flash the HUD build at tinggg.app/flash."
+    "vi": "Kích hoạt bằng mã 6 số: sau khi cập nhật, loa hiện mã, gõ mã ở my.tinggg.app (Loa, Thêm loa) là chạy tiếp. Loa dùng làm HUD ô tô: đừng cập nhật, nạp bản HUD ở tinggg.app/flash.",
+    "en": "Activation with a 6-digit code: after the update the speaker shows a code, enter it at my.tinggg.app (Speakers, Add) to go on. Car HUD speaker: don't update, flash the HUD build at tinggg.app/flash."
   }
 }

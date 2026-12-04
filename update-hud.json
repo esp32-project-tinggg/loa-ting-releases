@@ -1,9 +1,9 @@
 {
-  "version": "1.9.3",
-  "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v1.9.3/loa-ting-hud-1.9.3.bin",
-  "size": 3277120,
+  "version": "2.0.0",
+  "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.0.0/loa-ting-hud-es3c28p-2.8in-2.0.0.bin",
+  "size": 3469088,
   "notes": {
-    "vi": "OBD: Xoá mã báo rõ lý do khi xe không cho xoá (đa số xe cần tắt máy, bật khoá ON). Mất kết nối máy chủ trợ lý: tự nối lại sau 5–30 giây.",
-    "en": "OBD: Clear codes says why when the car refuses (most cars need the engine off, ignition ON). Lost the assistant's server: reconnects every 5–30 s."
+    "vi": "Kích hoạt bằng mã 6 số: sau khi cập nhật, loa hiện mã, gõ mã ở my.tinggg.app (Loa, Thêm loa) là chạy tiếp, không phải nhập khóa tay.",
+    "en": "Activation with a 6-digit code: after the update the speaker shows a code, enter it at my.tinggg.app (Speakers, Add) to go on, no key to type."
   }
 }
