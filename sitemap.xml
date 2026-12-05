@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://tinggg.app/case/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -44,6 +44,27 @@
     </image:image>
     <image:image>
       <image:loc>https://tinggg.app/assets/hud-phang-tach-lop.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinggg.app/assets/chu-de/tivi-kem-cam-trai.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinggg.app/assets/chu-de/radio-go-oc-cho-trai.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinggg.app/assets/chu-de/robot-trang-phai.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinggg.app/assets/chu-de/meo-cam-phai.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinggg.app/assets/chu-de/tu-game-xanh-duong-trai.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinggg.app/assets/chu-de/xuong-rong-dat-nung-trai.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinggg.app/assets/chu-de/may-anh-bac-den-trai.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -63,6 +84,48 @@
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tinggg.app/3d/tivi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinggg.app/3d/radio/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinggg.app/3d/robot/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinggg.app/3d/meo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinggg.app/3d/tu-game/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinggg.app/3d/xuong-rong/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinggg.app/3d/may-anh/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://tinggg.app/docs/</loc>
