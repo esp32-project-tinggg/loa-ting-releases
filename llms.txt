@@ -22,7 +22,7 @@
 
 - [Trang chủ](https://tinggg.app/): giới thiệu, review video, các kiểu vỏ, 24 ứng dụng của hai bản firmware, báo số dư, hỏi đáp
 - [Màn hình](https://tinggg.app/screens/): 168 ảnh màn hình thật của mọi ứng dụng trên loa, nhóm theo ứng dụng
-- [Vỏ in 3D](https://tinggg.app/case/): so sánh các kiểu vỏ (Basic: để bàn, đế dựng, hai vỏ HUD; Collection: 7 vỏ trang trí), thông số, cấu tạo, hướng dẫn in, mô hình 3D xoay được
+- [Vỏ in 3D](https://tinggg.app/case/): so sánh các kiểu vỏ (Basic: để bàn, đế dựng, hai vỏ HUD; Collection: 8 vỏ trang trí), thông số, cấu tạo, hướng dẫn in, mô hình 3D xoay được
 - [Nạp firmware](https://tinggg.app/flash/): nạp hoặc cập nhật firmware ngay trên trình duyệt: chọn mạch (LCDWIKI ES3C28P / ES3C35P / ES3C40P, mạch vàng CYD), ảnh và dấu hiệu nhận đúng từng mạch, hoặc nạp file .bin riêng
 - [App Ting](https://tinggg.app/app/): app iPhone (iOS 27+, tệp .ipa cài bằng Sideloadly / AltStore) và Android (Android 9+, đang thử nghiệm kín trên Google Play; cách cài và chạy thử ở https://tinggg.app/app/#cai-dat, video cài từ A-Z với iPhone ở https://tinggg.app/app/#video-cai và https://www.youtube.com/watch?v=sCG0yRtOG0Y) chuyển thông báo biến động số dư của app ngân hàng sang loa
 - [Tài liệu](https://tinggg.app/docs/): tự cài máy chủ nhạc, khung ảnh Google Photos, báo số dư qua LAN hoặc máy chủ riêng
