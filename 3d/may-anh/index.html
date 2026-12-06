@@ -140,6 +140,13 @@ dl.specs dd { margin: 0; }
       </div>
     </section>
     <section>
+      <h2>Công tắc</h2>
+      <div class="seg" id="sws">
+        <button type="button" data-sw="1" aria-pressed="true">Có</button>
+        <button type="button" data-sw="0" aria-pressed="false">Không</button>
+      </div>
+    </section>
+    <section>
       <h2>Góc nhìn</h2>
       <div class="seg" id="views">
         <button type="button" data-view="hero" aria-pressed="true">3/4</button>
@@ -183,7 +190,7 @@ dl.specs dd { margin: 0; }
     <section>
       <h2>Lắp ráp</h2>
       <ol class="notes">
-        <li>Thân bạc: ấn công tắc SS12D00G2 vào khung trên vách lưng (cần gạt ra sau), nhỏ keo nến. Dán pin (LiPo dẹt hoặc 18650, đã hàn dây) lên mặt trong vách lưng bằng băng keo 2 mặt, trong vùng pin. Hàn dây dương qua công tắc lên đầu BAT.</li>
+        <li>Thân bạc: bản có công tắc thì ấn công tắc SS12D00G2 vào khung trên vách lưng (cần gạt ra sau), nhỏ keo nến, hàn dây dương qua công tắc lên đầu BAT. Bản không công tắc: dây pin cắm thẳng vào đầu BAT (hoặc bỏ pin, cắm USB-C là chạy). Dán pin (LiPo dẹt hoặc 18650, đã hàn dây) lên mặt trong vách lưng bằng băng keo 2 mặt, trong vùng pin.</li>
         <li>Ấn núm khía, đế nút chụp, khung ngắm vào lỗ trên nóc; nút đỏ vào đế, ô kính vào khung ngắm; 2 tai vào 2 bên hông.</li>
         <li>Tấm da trước úp xuống bàn: thả khung viền vào ô từ phía sau, cắm ống mic vào hốc sau vành khung.</li>
         <li>Dán khung băng keo 1 mm lên gờ khuôn loa, ấn loa vào (màng loa ra phía trước), dây ra rãnh phía mạch.</li>
@@ -1376,10 +1383,13 @@ function usbReceptacle({ Manifold, CrossSection }, usb, len = 7.7) {
 // `export` và dòng `import`) cùng ../lib/usb-trim.mjs vào trang 3D. Vì vậy ở đây không dùng fs / path, và mọi
 // hàm dựng hình nhận `wasm` (module manifold-3d đã setup()) làm tham số.
 //
-//   buildModel(wasm, size, side)  ->  { L, tray, panel, back, bezel, lens, grille, holder, dial, collar, button, finder,
+//   buildModel(wasm, size, side, { sw })  ->  { L, tray, panel, back, bezel, lens, grille, holder, dial, collar, button, finder,
 //                                       window, lugs, feet, trim, plungers, micTube, receptacle, plugMetal, plugBody, tr,
 //                                       cell, lipo, swParts, screws }
 //   size: '2.8' | '3.5' | '4.0'; side: -1 cổng sạc bên trái (bản đầu), 1 bên phải
+//   sw: công tắc nguồn (mặc định true). sw = false (bản "không công tắc", 06/12/2026): không khung giữ, không hốc thân
+//   và khe cần trên vách lưng, tấm da sau không có ô cần gạt; swParts = null. Mọi thứ khác (vùng pin, LiPo tối đa)
+//   y như bản có công tắc. Không công tắc thì pin nối thẳng vào cổng BAT của mạch, hoặc bỏ pin, cắm USB-C là chạy
 //
 // Theo ý tưởng "Máy ảnh cổ" (../y-tuong-vo/y-tuong.html, retroCam()): thân bạc bo tròn, tấm da tối trước và sau,
 // màn bên trái trong khung viền bạc, ống kính to bên phải (vành bạc + vành tối + đĩa lưới đục lỗ = lưới loa), nút
@@ -1422,11 +1432,13 @@ const DATE = '05/12/2026'
 const CASE = { title: 'Vỏ máy ảnh', dir: 'case-may-anh', slug: 'vo-may-anh' }
 const SIZES = ['2.8', '3.5', '4.0']
 const SIDES = [[-1, 'trai'], [1, 'phai']]
-// tên gói: vo-may-anh-2.8in-ban0.1-cong-trai
-const packName = (size, side) => `${CASE.slug}-${size}in-ban${BAN}-cong-${side < 0 ? 'trai' : 'phai'}`
-// các gói muốn dựng: mặc định cả 6; ONLY=2.8-trai,4.0-phai để chọn (đọc trong node)
-const variants = only => SIZES.flatMap(size => SIDES.map(([side, slug]) => ({ size, side, slug, key: `${size}-${slug}`, name: packName(size, side) })))
-  .filter(v => !only || only.split(',').includes(v.key))
+// tên gói: vo-may-anh-2.8in-ban0.1-cong-trai-co-cong-tac / ...-khong-cong-tac
+const packName = (size, side, sw = true) => `${CASE.slug}-${size}in-ban${BAN}-cong-${side < 0 ? 'trai' : 'phai'}-${sw ? 'co' : 'khong'}-cong-tac`
+// các gói muốn dựng: mặc định cả 12 (3 cỡ × 2 bên cổng × có / không công tắc); ONLY=2.8-trai-co,4.0-phai-khong để
+// chọn, ONLY=2.8-trai (không ghi công tắc) lấy cả 2 bản (đọc trong node)
+const variants = only => SIZES.flatMap(size => SIDES.flatMap(([side, slug]) => [true, false].map(sw => ({
+  size, side, slug, sw, key: `${size}-${slug}-${sw ? 'co' : 'khong'}`, name: packName(size, side, sw) }))))
+  .filter(v => !only || only.split(',').some(k => k === v.key || k === `${v.size}-${v.slug}`))
 // Số đo mạch lấy từ ../case-de-ban/boards/es3c*.mjs (bản vẽ LCDWIKI, 2.8″ đo lại trên mạch thật 17/11/2026), như vỏ tivi.
 // Toạ độ mạch: nhìn từ trước, cổng USB-C bên phải; x từ đầu mic sang phải, y từ mép BAT lên trên.
 const BOARDS = {
@@ -1645,7 +1657,8 @@ function layout(key, side = -1) {
     zL1: pp + LENS.h, zG1: pp + LENS.h + LENS.hd }
 }
 
-function buildModel(wasm, key, side = -1) {
+function buildModel(wasm, key, side = -1, opts = {}) {
+  const sw = opts.sw !== false
   const { Manifold, CrossSection } = wasm
   const L = layout(key, side), B = L.B
   const { wall, tb, R, D, pp, zPB } = L
@@ -1745,8 +1758,9 @@ function buildModel(wasm, key, side = -1) {
   const tr = usbTrim(wasm, usbT), atPort = g => (side < 0 ? g.mirror([1, 0, 0]) : g).translate([L.mouth, B.usbY, L.usbZ])
   tC.push(atPort(tr.cut))
   // công tắc gạt SS12D00G2 trên vách lưng (như vỏ radio): thân trong hốc khoét từ mặt trong (vách còn SW.wall), khung giữ
-  // 4 phía mọc thẳng từ vách lưng; cần gạt qua khe, ló sau lưng trong ô của tấm da sau
-  {
+  // 4 phía mọc thẳng từ vách lưng; cần gạt qua khe, ló sau lưng trong ô của tấm da sau. Bản không công tắc: vách
+  // lưng liền
+  if (sw) {
     const S = SW, x = L.swX, y = L.swY, zIn = L.zBack, hx = S.l / 2 + S.clr, hy = S.w / 2 + S.clr
     tF.push(box(x - hx - S.frame, x + hx + S.frame, y - hy - S.frame, y + hy + S.frame, zIn - 0.01, zIn + S.frameH)
       .subtract(box(x - hx, x + hx, y - hy, y + hy, zIn - 1, zIn + S.frameH + 1)))
@@ -1931,7 +1945,7 @@ function buildModel(wasm, key, side = -1) {
   const SWw = SW.win
   back = back.subtract(Manifold.union([
     ...B.btn.map(([x, y]) => cylZ(x, y, Bk.btnHole, -D - Bk.t - 1, -D + 1, 24)),
-    ext(rrect({ x0: L.swX - SWw.w / 2, x1: L.swX + SWw.w / 2, y0: L.swY - SWw.h / 2, y1: L.swY + SWw.h / 2 }, SWw.r), -D - Bk.t - 1, -D + 1),
+    ...(sw ? [ext(rrect({ x0: L.swX - SWw.w / 2, x1: L.swX + SWw.w / 2, y0: L.swY - SWw.h / 2, y1: L.swY + SWw.h / 2 }, SWw.r), -D - Bk.t - 1, -D + 1)] : []),
     box(L.cx - Bk.pry.w / 2, L.cx + Bk.pry.w / 2, L.BP.y0 - 1, L.BP.y0 + Bk.pry.d, -D - Bk.t + Bk.pry.t, -D + 1),        // khe nạy
   ])).add(Manifold.union(L.backPegs.map(([x, y]) => peg(x, y, -D - 0.01, 1, Bk.peg.len + 0.01, Bk.peg.r, Bk.peg.rib, 20))))
 
@@ -1952,7 +1966,7 @@ function buildModel(wasm, key, side = -1) {
   const cell = cylX(cc.cy, cc.cz, C.d / 2, cc.cx - C.len / 2, cc.cx + C.len / 2, 48)
   const lipo = box(lp.cx - lp.l / 2, lp.cx + lp.l / 2, lp.cy - lp.w / 2, lp.cy + lp.w / 2, L.zBack, L.zBack + lp.t)
   const S = SW, zTop = -D + S.wall
-  const swParts = {
+  const swParts = !sw ? null : {
     body: box(L.swX - S.l / 2, L.swX + S.l / 2, L.swY - S.w / 2, L.swY + S.w / 2, zTop, zTop + S.h),
     lever: box(L.swX + S.travel / 2 - S.lever / 2, L.swX + S.travel / 2 + S.lever / 2, L.swY - S.leverW / 2, L.swY + S.leverW / 2, zTop - S.leverH, zTop),
     leverAll: Manifold.union([-1, 1].map(p => box(L.swX + p * S.travel / 2 - S.lever / 2, L.swX + p * S.travel / 2 + S.lever / 2, L.swY - S.leverW / 2, L.swY + S.leverW / 2, zTop - S.leverH, zTop))),
@@ -1960,7 +1974,7 @@ function buildModel(wasm, key, side = -1) {
   }
   const screws = Manifold.union(B.holes.map(([x, y]) => Manifold.union([cylZ(x, y, SCREW.headD / 2, L.zBB - SCREW.floor - SCREW.head, L.zBB - SCREW.floor, 24), cylZ(x, y, 1.5, L.zBB - SCREW.floor, L.zBB - SCREW.floor + SCREW.len, 16)])))
   L.lens = { pinAt, pegAt, pinR, pegR, holes: holes.length, ejectU, fPegX }
-  return { L, tray, panel, back, bezel, lens, grille, holder, dial, collar, button, finder, window: windowP, lugs, feet, trim: atPort(tr.trim), plungers, micTube,
+  return { L, sw, tray, panel, back, bezel, lens, grille, holder, dial, collar, button, finder, window: windowP, lugs, feet, trim: atPort(tr.trim), plungers, micTube,
     receptacle: atPort(usbReceptacle(wasm, usbT.usb)), plugMetal, plugBody, tr, cell, lipo, swParts, screws }
 }
 
@@ -2094,7 +2108,7 @@ function screenTexture(w, h) {
   return tex
 }
 
-let L = null, vol = null, grams = 0, trimInfo = null, curPort = -1
+let L = null, vol = null, grams = 0, trimInfo = null, curPort = -1, curSw = true
 const NAMES = {}
 const sideName = () => L.side < 0 ? 'trái' : 'phải'
 function clearHolders() {
@@ -2105,7 +2119,7 @@ const tube = (key, pts, r, mat) => add(key, key, new THREE.TubeGeometry(new THRE
 
 function build(key) {
   clearHolders()
-  const M = buildModel(wasm, key, curPort)
+  const M = buildModel(wasm, key, curPort, { sw: curSw })
   L = M.L
   const B = L.B
   const cm3 = m => m.volume() / 1000
@@ -2163,9 +2177,9 @@ function build(key) {
     add('screws', 'screws', cylG(SCREW.headD / 2, SCREW.head, 'z', 28), mats.metal, x, y, zf - SCREW.head / 2)
     add('screws', 'screws', cylG(1.5, SCREW.len, 'z', 16), mats.metal, x, y, zf + SCREW.len / 2)
   }
-  // công tắc SS12D00G2 trên vách lưng: thân, cần gạt (vị trí bật), 3 chân
+  // công tắc SS12D00G2 trên vách lưng: thân, cần gạt (vị trí bật), 3 chân (bản không công tắc: không có)
   const S = SW, zTop = -L.D + S.wall
-  {
+  if (curSw) {
     const x = L.swX, y = L.swY
     box('switch', 'switch', mats.metal, x - S.l / 2, x + S.l / 2, y - S.w / 2, y + S.w / 2, zTop, zTop + S.h)
     box('switch', 'switch', mats.black, x + S.travel / 2 - S.lever / 2, x + S.travel / 2 + S.lever / 2, y - S.leverW / 2, y + S.leverW / 2, zTop - S.leverH, zTop)
@@ -2182,8 +2196,10 @@ function build(key) {
     const bat = B.top.find(a => a[2] === 'BAT') || B.bottom.find(a => a[2] === 'BAT'), batTop = B.top.includes(bat), yW = batTop ? B.h + 3 : -3, yE = batTop ? B.h - 1 : 1
     // dây pin ra ở đầu khối pin gần công tắc (phía ống kính)
     const zp = zTop + S.h + S.pin, yl = lp.cy
-    tube('wires', [[lx1, yl - 1.5, lz], [lx1 - ks * 2, yl - 3, lz - 2], [L.swX + ks * 6, L.swY, zp + 2], [L.swX + ks * 2, L.swY, zp]], 0.45, mats.red)
-    tube('wires', [[L.swX - ks * 2, L.swY, zp], [L.swX - ks * 4, L.swY + 6, zp + 4], [nearX(1), yW, zW - 4], [bat[0] + 0.6, yW, zW], [bat[0] + 0.6, yE, zBB - 2]], 0.45, mats.red)
+    if (curSw) {
+      tube('wires', [[lx1, yl - 1.5, lz], [lx1 - ks * 2, yl - 3, lz - 2], [L.swX + ks * 6, L.swY, zp + 2], [L.swX + ks * 2, L.swY, zp]], 0.45, mats.red)
+      tube('wires', [[L.swX - ks * 2, L.swY, zp], [L.swX - ks * 4, L.swY + 6, zp + 4], [nearX(1), yW, zW - 4], [bat[0] + 0.6, yW, zW], [bat[0] + 0.6, yE, zBB - 2]], 0.45, mats.red)
+    } else tube('wires', [[lx1, yl - 1.5, lz], [lx1 - ks * 2.5, yl - 4, lz + 2], [nearX(1), yW, zW - 4], [bat[0] + 0.6, yW, zW], [bat[0] + 0.6, yE, zBB - 2]], 0.45, mats.red)
     tube('wires', [[lx1, yl + 1.5, lz], [lx1 - ks * 2.5, yl + 4, lz + 2], [nearX(2.5), yW, zW - 5], [bat[0] - 0.6, yW, zW], [bat[0] - 0.6, yE, zBB - 2]], 0.45, mats.wBlack)
   }
   // đặt cả bộ: đáy chân nằm trên sàn y = 0; tâm ngang x = 0, giữa chiều sâu (thân + ống kính) z = 0
@@ -2191,9 +2207,9 @@ function build(key) {
   root.updateMatrixWorld(true)
 
   Object.assign(NAMES, {
-    tray: ['Thân bạc', `in úp lưng, màu bạc; hộp một khối bo tròn, miệng trước có gờ vát (dải bạc trên ${L.bandT}, dưới ${L.bandB}); trong: 4 trụ vít, 2 ống chốt RESET / BOOT, khung công tắc, khoang pin trống trên vách lưng; lỗ viền cổng sạc hông ${sideName()}, lỗ chốt trên nóc, 2 bên, dưới đáy, sau lưng`],
+    tray: ['Thân bạc', `in úp lưng, màu bạc; hộp một khối bo tròn, miệng trước có gờ vát (dải bạc trên ${L.bandT}, dưới ${L.bandB}); trong: 4 trụ vít, 2 ống chốt RESET / BOOT, ${curSw ? 'khung công tắc, ' : ''}khoang pin trống trên vách lưng; lỗ viền cổng sạc hông ${sideName()}, lỗ chốt trên nóc, 2 bên, dưới đáy, sau lưng`],
     panel: ['Tấm da trước', `in úp mặt, màu tối; tấm 2,4 mm nổi ${nf(L.pp)} trước mặt bạc, lọt trong miệng thân; ô khung viền, lỗ ống kính Ø${nf(2 * L.Rh)}, 4 trụ giữ mạch (lỗ mồi M3)`],
-    back: ['Tấm da sau', `in úp mặt ngoài, màu tối; dày ${nf(BACK.t)}, 4 chốt ép vào lưng; che 4 hốc vít (nạy ở khe giữa mép dưới để tháo), lỗ 2 chốt RESET / BOOT, ô cần gạt công tắc`],
+    back: ['Tấm da sau', `in úp mặt ngoài, màu tối; dày ${nf(BACK.t)}, 4 chốt ép vào lưng; che 4 hốc vít (nạy ở khe giữa mép dưới để tháo), lỗ 2 chốt RESET / BOOT${curSw ? ', ô cần gạt công tắc' : ''}`],
     bezel: ['Khung viền màn', 'in rời màu bạc, vành sau xuống bàn; lồng vào ô tấm da từ phía sau, kính màn đè lên vành sau nên không cần keo; lỗ mic Ø1,5 trên khung, hốc cắm ống mic sau vành'],
     lens: ['Vành ống kính', `in rời màu bạc, úp mặt; Ø${nf(2 * L.Rs)} nổi ${LENS.h} trước tấm da, lòng Ø${nf(2 * L.Ri)}; ống lót trong lỗ tấm da, 2 chốt sau cắm vào khuôn loa, kẹp tấm da ở giữa`],
     grille: ['Mặt lưới ống kính', `in rời màu tối, úp mặt; Ø${nf(2 * L.Rd)}, đĩa dày ${nf(LENS.dt)} đục ${L.lens.holes} lỗ Ø${nf(LENS.hole)} (vách 1,2); 3 chốt cắm vào vành bạc, tháo ra thấy 2 lỗ đẩy loa`],
@@ -2216,11 +2232,11 @@ function build(key) {
     speaker: ['Loa hộp của kit', `${SPK.w} × ${SPK.h} × ${SPK.d} mm sau ống kính, phát ra trước qua mặt lưới; dán băng keo 1 mm lên gờ khuôn loa: viền cao su không chạm gì`],
     tape: ['Băng keo 3M 1 mm', 'khung dán trên gờ, khoét theo viền cao su loa'],
     battery: ['Pin', `LiPo tối đa ${lp.t} × ${lp.w} × ${lp.l} mm (dày × rộng × dài) hoặc 18650 Ø${nf(CELL.d)} × 65-70 nằm ngang; dán băng keo 2 mặt lên mặt trong vách lưng, sau mạch`],
-    switch: ['Công tắc gạt SS12D00G2', `trên vách lưng, sau loa: thân trong khung giữ (nhỏ keo nến), cần gạt ló 0,4 mm sau lưng trong ô của tấm da sau; ngắt dây dương pin lên đầu BAT (gạt OFF thì cắm USB không sạc pin)`],
+    switch: curSw ? ['Công tắc gạt SS12D00G2', `trên vách lưng, sau loa: thân trong khung giữ (nhỏ keo nến), cần gạt ló 0,4 mm sau lưng trong ô của tấm da sau; ngắt dây dương pin lên đầu BAT (gạt OFF thì cắm USB không sạc pin)`] : ['Không công tắc', 'bản không công tắc: pin cắm thẳng vào đầu BAT (hoặc bỏ pin, cắm USB-C là chạy)'],
     micTube: ['Ống dẫn tiếng mic', `in rời màu tối, đứng; Ø${2 * MIC.r} lòng Ø${2 * MIC.bore}, cắm vào hốc sau vành khung, đầu kia cách mic trên mạch 0,3 mm`],
     plungers: ['Chốt RESET / BOOT (2)', `in rời màu tối, nằm trên mặt phẳng; chạy trong ống của thân, vai tì mặt trong vách lưng nên không rơi; đầu nổi ${nf(L.btn.out)} mm sau tấm da sau`],
     screws: [`Vít M3×${SCREW.len} (4)`, `từ lưng: qua đáy hốc ${nf(SCREW.floor)} mm, qua lỗ mạch, ăn ${SCREW.bite} mm vào trụ tấm da; tấm da sau che 4 hốc`],
-    wires: ['Dây', 'loa vào đầu SPEAKER; pin: dương qua công tắc, cả hai lên đầu BAT'],
+    wires: ['Dây', curSw ? 'loa vào đầu SPEAKER; pin: dương qua công tắc, cả hai lên đầu BAT' : 'loa vào đầu SPEAKER; pin thẳng lên đầu BAT'],
   })
   afterBuild(key)
 }
@@ -2295,9 +2311,9 @@ const GROUPS = [
   { key: 'board', name: 'Mạch màn', note: () => `${L.B.name} · ${nf(L.B.w)} × ${nf(L.B.h)} mm · ${L.side < 0 ? 'xoay 180°' : 'để nguyên'}`, color: () => L.B.pcb },
   { key: 'speaker', name: 'Loa hộp', note: () => `của kit · ${SPK.w} × ${SPK.h} × ${SPK.d} mm · phát ra trước`, color: () => '#1b1c1e' },
   { key: 'battery', name: 'Pin', note: () => `LiPo tối đa ${L.lipo.t} × ${L.lipo.w} × ${L.lipo.l} · hoặc 18650 · dán băng keo 2 mặt`, color: () => '#2f6fde' },
-  { key: 'switch', name: 'Công tắc SS12D00G2', note: () => 'trên vách lưng · ngắt dây dương pin', color: () => '#c3c6cc' },
+  { key: 'switch', name: 'Công tắc SS12D00G2', note: () => curSw ? 'trên vách lưng · ngắt dây dương pin' : 'không có (bản không công tắc)', color: () => '#c3c6cc' },
   { key: 'screws', name: `4 vít M3×${SCREW.len}`, note: () => 'từ lưng, dưới tấm da sau', color: () => '#c3c6cc' },
-  { key: 'wires', name: 'Dây', note: () => 'loa, pin, công tắc', color: () => '#c0392b' },
+  { key: 'wires', name: 'Dây', note: () => curSw ? 'loa, pin, công tắc' : 'loa, pin', color: () => '#c0392b' },
   { key: 'cable', name: 'Dây sạc USB-C (minh hoạ)', note: () => `đầu dây ${nf(PLUG.w)} × ${nf(PLUG.h)} mm cắm hết vào cổng`, color: () => '#2a2c30', off: true },
 ]
 for (const g of GROUPS) if (!g.color) g.color = () => curColor[tone(g.key)]
@@ -2457,7 +2473,7 @@ function afterBuild(key2) {
     ['RESET / BOOT', `2 chốt in rời bấm từ lưng vỏ qua tấm da sau: đầu nổi ${nf(L.btn.out)}, cách nút ${nf(L.btn.gap)}`],
     ['Loa', `loa hộp ${SPK.w} × ${SPK.h} × ${SPK.d} mm phát ra trước qua lòng ống kính Ø${nf(2 * L.Ri)}; khuôn loa như vỏ tivi: dán băng keo lên gờ 2 mm (lỗ gờ theo viền cao su), gân định tâm, 2 lỗ Ø1,8 đẩy loa ra (tháo mặt lưới), rãnh dây 2 đầu`],
     ['Pin', `không kẹp: dán băng keo 2 mặt lên mặt trong vách lưng, sau mạch; vùng pin trống ${nf(L.zone.z1 - L.zone.z0)} × ${nf(L.zone.y1 - L.zone.y0)} × ${nf(L.zone.x1 - L.zone.x0)} mm (cách mọi thứ 0,5): LiPo tối đa ${L.lipo.t} × ${L.lipo.w} × ${L.lipo.l} hoặc 18650 Ø${nf(CELL.d)} × 65-70 nằm ngang`],
-    ['Công tắc', `SS12D00G2 trên vách lưng sau loa, khung giữ in liền; cần gạt nằm trong ô tấm da sau (thấp hơn mặt tấm 1,2); nối tiếp dây dương pin lên đầu BAT (OFF thì không sạc)`],
+    ['Công tắc', curSw ? `SS12D00G2 trên vách lưng sau loa, khung giữ in liền; cần gạt nằm trong ô tấm da sau (thấp hơn mặt tấm 1,2); nối tiếp dây dương pin lên đầu BAT (OFF thì không sạc)` : 'bản không công tắc: vách lưng và tấm da sau liền; pin cắm thẳng vào đầu BAT (hoặc bỏ pin, cắm USB-C là chạy)'],
     ['Đóng vỏ', `4 vít M3×${SCREW.len} đầu trụ lục giác từ lưng: qua đáy hốc ${nf(SCREW.floor)} mm, lỗ mạch, ăn ${SCREW.bite} mm vào trụ tấm da; hốc đầu vít sâu ${nf(L.D + L.zBB - SCREW.floor)} mm. Tấm da sau che 4 hốc (4 chốt ép, nạy ở khe mép dưới)`],
     ['Nhựa', `thân ${nf(vol.tray)} cm³, tấm da ${nf(vol.panel)} + ${nf(vol.back)}, khung ${nf(vol.bezel)}, ống kính ${nf(vol.lens + vol.grille)}, khung ngắm ${nf(vol.finder)} cm³; ≈${grams} g PLA`],
     ['In', 'đầu 0,4, không cần support: thân úp lưng; tấm da, vành ống kính, mặt lưới, khuôn loa úp mặt; khung vành sau xuống; núm, nút, khung ngắm úp nóc; tai đứng; chân úp mặt đế'],
@@ -2469,6 +2485,7 @@ function afterBuild(key2) {
   $('views').querySelector('[data-view="side"]').textContent = L.side < 0 ? 'Cạnh trái' : 'Cạnh phải'
   EXP.trim[0] = 32 * L.side; EXP.cable[0] = 64 * L.side
   for (const x of $('ports').children) x.setAttribute('aria-pressed', String(+x.dataset.port === L.side))
+  for (const x of $('sws').children) x.setAttribute('aria-pressed', String((x.dataset.sw === '1') === curSw))
   for (const x of $('sizes').children) x.setAttribute('aria-pressed', String(x.dataset.size === key2))
   const s = Math.max(L.W, L.H) * 1.6
   Object.assign(key.shadow.camera, { left: -s, right: s, top: s, bottom: -s }); key.shadow.camera.updateProjectionMatrix()
@@ -2477,6 +2494,12 @@ let curSize = '2.8'
 $('ports').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || +b.dataset.port === curPort) return
   curPort = +b.dataset.port
+  finding = null; for (const x of partsEl.querySelectorAll('.find')) x.setAttribute('aria-pressed', 'false')
+  build(curSize); applyMaterials(); setExplode(); setCut(); go(curView, true)
+})
+$('sws').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || (b.dataset.sw === '1') === curSw) return
+  curSw = b.dataset.sw === '1'
   finding = null; for (const x of partsEl.querySelectorAll('.find')) x.setAttribute('aria-pressed', 'false')
   build(curSize); applyMaterials(); setExplode(); setCut(); go(curView, true)
 })
@@ -2518,11 +2541,12 @@ function resize() {
 }
 new ResizeObserver(resize).observe(stageEl); resize()
 
-// trạng thái từ URL, vd #size=3.5&port=right&dims=0&view=inside&explode=60&cut=50&axis=y&color=2&ghost=1&show=cable&hide=back
+// trạng thái từ URL, vd #size=3.5&port=right&sw=0&dims=0&view=inside&explode=60&cut=50&axis=y&color=2&ghost=1&show=cable&hide=back
 {
   const q = new URLSearchParams(location.hash.slice(1))
   if (BOARDS[q.get('size')]) curSize = q.get('size')
   if (q.get('port') === 'right') curPort = 1
+  if (q.get('sw') === '0') curSw = false
   build(curSize)
   if (q.has('color')) setColor(+q.get('color'))
   if (q.has('axis')) $('cutAxis').querySelector(`[data-axis="${q.get('axis')}"]`)?.click()
