@@ -9,8 +9,8 @@
 - Kích hoạt (firmware 2.0.0, Lite 1.0.0 trở lên): lần đầu nối mạng, loa hiện mã 6 số; gõ mã ở https://my.tinggg.app (mục Loa, Thêm loa) hoặc quét mã QR trên màn. Loa gắn với tài khoản Ting và nhận giao dịch từ app Ting không cần gõ khoá; kích hoạt một lần là nhớ, mất mạng vẫn chạy.
 - Loa Bluetooth: mạch ES3C28P không phát âm thanh Bluetooth, nên một mạch ESP32 thường nạp firmware Ting BT (ở /flash/, mạch ESP32 DevKit) làm cầu: Loa Ting gửi tiếng qua ESP-NOW, mạch Ting BT phát ra loa Bluetooth. Ghép và chọn loa trong ứng dụng Loa BT của bản Loa để bàn.
 - Sắp có (firmware đã có, đang thử trên mạch thật): LCDWIKI ES3C35P (3,5″) và ES3C40P (4,0″) chạy bản Loa Ting đầy đủ, giao diện vẽ lại cho màn 480 × 320; mạch vàng ESP32-3248S035C (3,5″, cảm ứng điện dung) chạy bản Lite.
-- Hai bản firmware từ một mã nguồn: Loa để bàn (20 ứng dụng, có YouTube và TV (video, kênh truyền hình trực tiếp), Loa Bluetooth (qua mạch Ting BT), Hẹn giờ, Pomodoro, Giá cả, QR Wi-Fi, Ban đêm, Thông báo điện thoại) và HUD ô tô (15 ứng dụng, có Dẫn đường, OBD II qua đầu đọc ELM327 Bluetooth, TPMS qua cảm biến lốp Bluetooth, xADAS: khoảng cách tới xe phía trước từ app xADAS Pro trên Android; màn hình tự giảm sáng ban đêm). Đổi bản bằng chế độ Cập nhật vẫn giữ Wi-Fi và cài đặt. Nhạc, FM, Podcast có hẹn giờ tắt.
-- Firmware: miễn phí, bản mới nhất 2.0.0. Nạp bằng Chrome hoặc Edge trên máy tính qua cáp USB, không cần cài phần mềm; trang nạp cũng nhận file .bin riêng cho mạch ESP32 bất kỳ. Bản phát hành: https://github.com/esp32-project-tinggg/loa-ting-releases/releases/latest
+- Hai bản firmware từ một mã nguồn: Loa để bàn (21 ứng dụng, có YouTube và TV (video, kênh truyền hình trực tiếp), Loa Bluetooth (qua mạch Ting BT), Hẹn giờ, Pomodoro, Giá cả, QR Wi-Fi, Ban đêm, Thông báo điện thoại, Máy in 3D: tiến độ máy in Bambu Lab qua Bambu Cloud, Klipper, PrusaLink, OctoPrint, Creality trong mạng nhà) và HUD ô tô (16 ứng dụng, có Dẫn đường, OBD II qua đầu đọc ELM327 Bluetooth, TPMS qua cảm biến lốp Bluetooth, xADAS: khoảng cách tới xe phía trước từ app xADAS Pro trên Android, Thông báo điện thoại; màn hình tự giảm sáng ban đêm). Đổi bản bằng chế độ Cập nhật vẫn giữ Wi-Fi và cài đặt. Nhạc, FM, Podcast có hẹn giờ tắt. Nhạc nghe được từ thẻ nhớ (MP3, FLAC, WAV).
+- Firmware: miễn phí, bản mới nhất 2.1.0. Nạp bằng Chrome hoặc Edge trên máy tính qua cáp USB, không cần cài phần mềm; trang nạp cũng nhận file .bin riêng cho mạch ESP32 bất kỳ. Bản phát hành: https://github.com/esp32-project-tinggg/loa-ting-releases/releases/latest
 - Dựa trên Xiaozhi ESP32 (mã nguồn mở), viết lại giao diện tiếng Việt. Giao diện và giọng đọc có tiếng Việt và tiếng Anh.
 - Trợ lý AI mặc định dùng máy chủ xiaozhi.me, đổi được sang máy chủ Xiaozhi riêng.
 - Báo số dư: loa không đăng nhập ngân hàng. Một app chuyển tiếp thông báo (Android, iPhone) gửi thông báo biến động số dư từ điện thoại sang loa, qua Wi-Fi trong nhà hoặc qua máy chủ.
@@ -20,8 +20,8 @@
 
 ## Trang
 
-- [Trang chủ](https://tinggg.app/): giới thiệu, review video, các kiểu vỏ, 24 ứng dụng của hai bản firmware, báo số dư, hỏi đáp
-- [Màn hình](https://tinggg.app/screens/): 168 ảnh màn hình thật của mọi ứng dụng trên loa, nhóm theo ứng dụng
+- [Trang chủ](https://tinggg.app/): giới thiệu, review video, các kiểu vỏ, 25 ứng dụng của hai bản firmware, báo số dư, hỏi đáp
+- [Màn hình](https://tinggg.app/screens/): 170 ảnh màn hình thật của mọi ứng dụng trên loa, nhóm theo ứng dụng
 - [Vỏ in 3D](https://tinggg.app/case/): so sánh các kiểu vỏ (Basic: để bàn, đế dựng, hai vỏ HUD; Collection: 8 vỏ trang trí), thông số, cấu tạo, hướng dẫn in, mô hình 3D xoay được
 - [Nạp firmware](https://tinggg.app/flash/): nạp hoặc cập nhật firmware ngay trên trình duyệt: chọn mạch (LCDWIKI ES3C28P / ES3C35P / ES3C40P, mạch vàng CYD), ảnh và dấu hiệu nhận đúng từng mạch, hoặc nạp file .bin riêng
 - [App Ting](https://tinggg.app/app/): app iPhone (iOS 27+, tệp .ipa cài bằng Sideloadly / AltStore) và Android (Android 9+, đang thử nghiệm kín trên Google Play; cách cài và chạy thử ở https://tinggg.app/app/#cai-dat, video cài từ A-Z với iPhone ở https://tinggg.app/app/#video-cai và https://www.youtube.com/watch?v=sCG0yRtOG0Y) chuyển thông báo biến động số dư của app ngân hàng sang loa
