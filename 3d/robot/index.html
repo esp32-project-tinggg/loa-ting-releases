@@ -1442,8 +1442,9 @@ function turned(b) {
 const SPK = { w: 40, h: 28, d: 10, r: 5 }   // loa hộp của kit
 // giữ loa như vỏ đế dựng / vỏ tivi (SPKM của ../case-tivi/model.mjs): mặt loa dán băng keo `tape` lên gờ `ledge.h`,
 // lỗ gờ = ô viền cao su (surround) nới `margin`; khe `notch` 2 đầu gờ cho dây; lưới sọc dọc; 2 lỗ `eject`; gân `grip`
+// lưới: khe rộng 2,0, bước 5,0 = thanh dọc dày 3,0 (mặt trước 2,2 sau vát 0,4); 06/12/2026 tăng từ khe 2,2 bước 4,4 (thanh 2,2)
 const SPKM = { real: { w: 39, h: 27.5, r: 3 }, surround: { w: 34, h: 24.5, r: 9, bulge: 1.0 }, tape: 1.0, fit: 0.4,
-  ledge: { h: 2.0, margin: 0.6, notch: 5 }, grille: { angle: 90, w: 2.2, pitch: 4.4, chamfer: 0.4, margin: 0.5, minLen: 1.0 },
+  ledge: { h: 2.0, margin: 0.6, notch: 5 }, grille: { angle: 90, w: 2.0, pitch: 5.0, chamfer: 0.4, margin: 0.5, minLen: 1.0 },
   eject: { d: 1.8, chamfer: 0.4, web: 1.8 }, grip: { w: 1.5, press: 0.15, at: [-10, 10] } }
 // pin: không khay, không kẹp. Vùng pin (L.bat) = hộp trống lớn nhất đặt trên mặt trong nắp lưng thân, hở >= `clr` với
 // mọi thứ khác; người dùng dán pin LiPo dẹt hoặc 18650 bằng băng keo 2 mặt. Vùng phải chứa được `cell` (18650 nằm
