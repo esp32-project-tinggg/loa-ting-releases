@@ -191,7 +191,7 @@ dl.specs dd { margin: 0; }
         <li>Ấn công tắc SS12D00G2 vào khung dưới đáy (cần gạt xuống), nhỏ keo nến; hàn nối tiếp vào dây dương của pin.</li>
         <li>Cắm thẻ nhớ (nếu dùng) và dây loa vào mạch, đặt mạch lên 4 trụ, kính màn quay xuống, đè lên vành sau mặt nạ; bắt 4 vít M3×6 từ sau mạch vào 4 trụ.</li>
         <li>Nắp lưng úp xuống bàn: dán khung băng keo 1 mm lên gờ trong khuôn, ấn loa vào (màng loa quay ra lưới). Dán pin (LiPo hoặc 18650) bằng băng keo 2 mặt lên tấm nắp dưới đáy, thả 2 chốt RESET / BOOT vào 2 ống.</li>
-        <li>Cắm dây pin vào đầu BAT, ấn nắp lưng vào lỗ sau lưng vỏ trước (6 gân ép trên váy nắp giữ chặt), bắt 2 vít M3×10 ở nóc rồi ấn 2 nút bịt phẳng mặt lưng. Tháo: cạy nút bịt, tháo vít, nạy ở hốc giữa mép dưới nắp.</li>
+        <li>Cắm dây pin vào đầu BAT, ấn nắp lưng vào lỗ sau lưng vỏ trước (6 gân ép trên váy nắp giữ chặt, đầu váy tì 4 vấu ở góc). Tháo: nạy ở hốc giữa mép dưới nắp.</li>
         <li id="stepLast">Ấn 2 tai vào đỉnh, 2 chân vào chân mặt, 2 ria vào 2 má, đuôi vào 2 chốt ở hông trái. Ấn viền cổng sạc vào lỗ hông phải sau cùng.</li>
         <li id="stepTurn" hidden>Bản cổng trái: mạch nằm xoay 180° trong vỏ, bật <b>Xoay 180°</b> trên loa (vuốt từ mép trên xuống mở bảng điều khiển).</li>
       </ol>
@@ -1456,22 +1456,18 @@ const TRIM = { well: { w: 14, h: 8, r: 3 }, wall: 1.2, floor: 0.8, touch: 0.05, 
 // (lưng còn mở) vào trụ tấm mặt: qua mạch 1,6, ăn `bite` 4,4; lỗ mồi Ø2,5 sâu hơn `pilot`, không thủng mặt trước. Bản
 // 0.4 trước đó: 4 vít M3×10 từ lưng qua trụ nắp, mạch, vào trụ vỏ trước (nắp giữ mạch, hốc đầu vít sâu ~33)
 const SCREW = { len: 6, bite: 4.4, pilot: 0.6, headD: 5.5, head: 3 }
-// nắp lưng (mang pin: vẫn giữ vít, như nắp lưng thân robot): 2 vít M3×10 qua trụ ngắn của nắp (đáy hốc `floor`) ăn `bite`
-// vào 2 trụ riêng của vỏ trước ở nóc (khe giữa đỉnh mạch và vách nóc). Hốc đầu vít r `cb` 3,1 vát 0,4 ở miệng, sâu
-// đầu vít + nút bịt CAP.t + 0,2; trụ nắp r `boss` 4,35 (vách 1,25); trụ vỏ trước đặc `post` (lỗ mồi bite + pilot, còn
-// 1,4 đặc phía trên) rồi vát 45° vào vách nóc
-const LSCREW = { len: 10, floor: 2.4, bite: 7.6, pilot: 0.6, cb: 3.1, boss: 4.35, post: 9.6 }
+// nắp lưng (08/12/2026 chiều: bỏ 2 vít M3×10 + trụ + nút bịt, như case-tivi): váy gân ép giữ, 4 vấu chặn ở 4 góc vỏ trước
+// (STOP) đỡ đầu váy: vấu nằm ngoài hình chiếu mọi chi tiết lồng qua lỗ lưng (mặt nạ, mạch kể cả đường trượt cổng, ống
+// mic, chốt nút, mọi phần nắp và pin vượt đầu váy) cách `clr`, trong ô vuông `size` ở góc, bỏ chỗ hẹp dưới `min`
+const STOP = { clr: 0.3, size: 14, min: 1.2 }
 // gân ép giữ nắp (08/12/2026, như case-tivi): váy `skirt` dày 1,3 cao `lip` quanh mép nắp, 6 gân rộng `w` nổi khe nắp
 // 0,28 + `press` trên mặt ngoài váy, vát `ramp` ở đầu vào; khe nạy `pry` ở giữa mép dưới tấm nắp: rộng `w`, ăn vào
 // tấm `d`, suốt bề dày tấm, váy sau khe cắt bỏ (rộng w + 2 × `side`) để lưỡi tua vít móc mặt trong tấm (hốc chỉ sâu 1,2
 // trong tấm 2,4 thì đáy hốc quay ra ngoài, tì vào chỉ đẩy nắp vào; sửa như case-tivi)
 const LIDRIB = { w: 1.0, press: 0.15, ramp: 0.5, lip: 4.0, skirt: 1.3, pry: { w: 8, d: 1.0, side: 1.0 } }
-// gân ép trên chốt / chuôi in rời (tai, chân, đuôi, ria, đệm ngón, lòng tai, nút bịt vít; 08/12/2026, như robot): rộng
+// gân ép trên chốt / chuôi in rời (tai, chân, đuôi, ria, đệm ngón, lòng tai; 08/12/2026, như robot): rộng
 // `w` (2 nét đầu 0,4), lấn `press` vào lỗ (lỗ hở 0,2), vát `ramp` ở đầu chốt: lắp không cần keo
 const RIB = { w: 0.9, press: 0.15, ramp: 0.4 }
-// 2 nút bịt hốc vít nắp lưng (như robot): đĩa dày `t` trên đầu vít (cách >= 0,2), côn khớp mép vát 0,4 của hốc nên
-// mặt ngoài phẳng mặt nắp, 3 gân ép
-const CAP = { t: 1.6 }
 const PLUG = { w: 12.4, h: 6.6, r: 2.2, len: 22 }   // vỏ đầu dây sạc to (minh hoạ)
 // pin: không khay, không chặn (nhiều người dùng LiPo). Vùng pin = hộp trống áp lên mặt trong tấm lưng, dưới đáy, dưới 2
 // trụ vít dưới, cách mọi chi tiết >= `clr`; pin (LiPo dẹt hoặc 18650) dán bằng băng keo 2 mặt. Vùng cao `h` theo y: đủ
@@ -1589,14 +1585,9 @@ function layout(key, side = 1) {
   const whisker = { y: fw.y0 + 0.38 * (fw.y1 - fw.y0), dx: fo.x1 + 2.5 - cx, w: 1.6, t: 1.6, ang: [20, 0, -20], reach: 4, peg: 1.4, knot: 1.7, fillet: 0.45 }
   whisker.root = Math.max(whisker.w / 2, whisker.knot - whisker.peg)
   const stripes = [-0.05, 0, 0.05].map(u => cx + u * W)
-  // 2 vít nắp lưng (08/12/2026): ở nóc, x = cx ± 0,17·W (giữa sọc và góc bo trên), tâm cách mép nắp LSCREW.boss + 0,1
-  // (trụ nắp cách mép nắp 0,1: tiếp đúng mép thì STL có cạnh hở ở điểm chạm; phần thấp liền vào váy). Hốc đầu vít sâu `cbD` = đầu vít + nút bịt + 0,2; mặt tì trụ nắp / trụ vỏ trước ở `zLB` (bội 0,2 từ cả 2
-  // mặt in); trụ vỏ trước đặc tới zLB + post rồi vát 45° vào vách nóc
-  const cbD = SCREW.head + CAP.t + 0.2, zLB = -D + cbD + LSCREW.floor
-  const lidPosts = [-1, 1].map(s => [cx + s * 0.17 * W, yT - Li - lidClr * Math.SQRT2 - LSCREW.boss - 0.1])
   return { B, wall, t, tb, D, Li, lidClr, zP: -D + tb, Rf, Rb, bossR, tubeR, flange, flangeT, rise, fw, fo, ring, cx, mouth, xL, xR, W, yB, yT, H, rTop, rBot,
     bay, lipo, postLen, glassGap, zBF, zBB, zPilot, spk, btn, usbZ, swX, swZ, k, kH, earZ, ear, pawX, pawR, pawFront, tailR, ytb, tail, tailPegs,
-    whisker, stripes, cy: (yB + yT) / 2, side, ts, tailX, cbD, zLB, lidPosts }
+    whisker, stripes, cy: (yB + yT) / 2, side, ts, tailX }
 }
 
 function buildModel(wasm, key, side = 1, opts = {}) {
@@ -1693,10 +1684,6 @@ function buildModel(wasm, key, side = 1, opts = {}) {
     ...B.holes.map(([x, y]) => cylZ(x, y, 3.6, L.zBF - 1, -t + 0.01, 32).subtract(winUnderIn)),
   ]))
 
-  // 2 hốc ở mép trên vành sau chỗ 2 trụ vít nắp của vỏ trước (hở 0,3, 08/12/2026): mặt nạ lồng thẳng qua lỗ lưng; vòng
-  // mặt nạ không bị chạm (hốc chỉ ăn vào phần vành thò ngoài vòng)
-  mask = mask.subtract(Manifold.union(L.lidPosts.map(([x, y]) => { const r = LSCREW.boss + 0.3
-    return ext(CrossSection.hull([circ(r, x, y, 40), CrossSection.square([2 * r, 1]).translate([x - r, L.yT])]), zFl - 1, -t + 0.01) })))
 
   // ---------- vỏ trước ----------
   let front = body.subtract(cavity).subtract(opening)
@@ -1741,15 +1728,6 @@ function buildModel(wasm, key, side = 1, opts = {}) {
     const cs = wPeg(1.2 + PEG.clr, 1.8 + 2 * PEG.clr).translate([L.cx + s * (W2.dx + W2.peg), W2.y])
     fC.push(ext(cs, -t - 1, 1), bedChamfer(cs))
   }
-  // 2 trụ vít nắp lưng ở nóc (08/12/2026): tròn r LSCREW.boss + cầu tới vách nóc; mặt tì ở zLB (in úp mặt: mặt trên cùng
-  // của trụ), đặc LSCREW.post rồi vát 45° vào vách nóc (in úp mặt: mặt dưới dốc 45°, không treo); lỗ mồi bite + pilot.
-  // Trụ nằm trên đỉnh mạch (mạch, loa, ống chốt đi qua lỗ lưng không vướng); mặt nạ có hốc nhỏ ở vành sau chỗ 2 trụ
-  for (const [x, y] of L.lidPosts) {
-    const r = LSCREW.boss, z1 = L.zLB + LSCREW.post, k = Math.SQRT1_2
-    const col = Manifold.union([cylZ(x, y, r, L.zLB, -t, 40), box(x - r, x + r, y, L.yT - wall + 0.5, L.zLB, -t)])
-    fF.push(col.trimByPlane([0, k, -k], ((y - r) - z1) * k))
-    fC.push(cylZ(x, y, 1.25, L.zLB - 0.1, L.zLB + LSCREW.bite + LSCREW.pilot, 16))
-  }
   // công tắc SS12D00G2 dưới đáy giữa 2 chân trước: đệm + khung giữ (mặt hướng ra trước vát 45°: in úp mặt không treo),
   // khe cần gạt, hốc lõm ngoài (luôn có từ bản 0.3)
   {
@@ -1771,8 +1749,8 @@ function buildModel(wasm, key, side = 1, opts = {}) {
   front = front.add(Manifold.union(fF).intersect(body)).subtract(Manifold.union(fC)).subtract(stripeCut)
 
   // ---------- vỏ sau = nắp lưng: tấm phẳng lọt lỗ sau lưng, khuôn ôm loa (loa phát ra sau), lưới sọc dọc, ống chốt; vùng
-  // pin để trống. Từ 08/12/2026 (nắp mang pin: như nắp lưng thân robot) nắp giữ bằng váy có 6 gân ép + 2 vít M3×10 vào 2
-  // trụ nóc của vỏ trước, hốc đầu vít có nút bịt; hốc nạy giữa mép dưới. Bản trước: 4 vít mạch xuyên trụ nắp ----------
+  // pin để trống. Từ 08/12/2026 nắp giữ bằng váy có 6 gân ép, không vít (chiều cùng ngày bỏ 2 vít M3×10 + nút bịt ở nóc):
+  // đầu váy tì 4 vấu chặn ở góc vỏ trước; hốc nạy giữa mép dưới. Bản trước: 4 vít mạch xuyên trụ nắp ----------
   // mép tấm hở lidClr·√2 = 0,28 với lòng vách (cũng là giới hạn mọi chi tiết của nắp); mép tấm nằm bàn in vát 0,4
   // (phù chân lớp đầu không ăn khe)
   const lidCs = OUTL.offset(-(Li + L.lidClr * Math.SQRT2), 'Round', 2, SEG)
@@ -1819,13 +1797,6 @@ function buildModel(wasm, key, side = 1, opts = {}) {
     bC.push(cylZ(s.cx + eu, s.cy, M.eject.d / 2, -D - 1, s.z0 + 0.1, 20))
     bC.push(cylZ(s.cx + eu, s.cy, M.eject.d / 2 + M.eject.chamfer, -D - 0.01, -D + M.eject.chamfer, 20, M.eject.d / 2))
   }
-  // 2 trụ vít ngắn (r LSCREW.boss, tiếp mép nắp) tới mặt tì zLB; hốc đầu vít r cb sâu cbD (đầu vít + nút bịt + 0,2), vát
-  // 0,4 ở miệng (mặt nằm bàn in), đáy dày LSCREW.floor
-  for (const [x, y] of L.lidPosts) {
-    bF.push(cylZ(x, y, LSCREW.boss, zP - 0.01, L.zLB, 40))
-    bC.push(cylZ(x, y, 1.7, -D - 1, L.zLB + 0.1, 20), cylZ(x, y, LSCREW.cb, -D - 1, -D + L.cbD, 32),
-      cylZ(x, y, LSCREW.cb + 0.41, -D - 0.01, -D + 0.4, 32, LSCREW.cb))
-  }
   // váy giữ nắp: cùng đường bao tấm nắp, dày LIDRIB.skirt, cao LIDRIB.lip sau mặt trong tấm (như case-tivi)
   const LR = LIDRIB
   bF.push(ext(lidCs.subtract(lidCs.offset(-LR.skirt, 'Round', 2, SEG)), zP - 0.01, zP + LR.lip))
@@ -1860,20 +1831,12 @@ function buildModel(wasm, key, side = 1, opts = {}) {
       Manifold.hull([box(L.cx - P2.w / 2 - c, L.cx + P2.w / 2 + c, lb.y0 - 1, lb.y0 + P2.d + c, -D - 0.01, -D),
         box(L.cx - P2.w / 2, L.cx + P2.w / 2, lb.y0 - 1, lb.y0 + P2.d, -D + c, L.zP + 0.01)]),
       box(L.cx - P2.w / 2 - P2.side, L.cx + P2.w / 2 + P2.side, lb.y0 - 1, lb.y0 + LR.skirt + 0.01, L.zP, L.zP + LR.lip + 1)])) }
-  // vị trí: 2 trên mép nóc (ngoài 2 trụ vít), 2 trên mép đáy, giữa 2 mép hông (đoạn mép thẳng, ngoài góc bo)
+  // vị trí: 2 trên mép nóc, 2 trên mép đáy, giữa 2 mép hông (đoạn mép thẳng, ngoài góc bo)
   const lidRibs = Manifold.union([
     ...[-0.27, 0.27].map(u => lidRib(L.cx + u * L.W, lb.y1, 0, 1)), ...[-0.25, 0.25].map(u => lidRib(L.cx + u * L.W, lb.y0, 0, -1)),
     lidRib(lb.x0, L.cy, -1, 0), lidRib(lb.x1, L.cy, 1, 0)])
   const lidPlain = back                                   // nắp chưa có gân (checks: khe lắp, hình chiếu, lát mỏng)
   back = back.add(lidRibs)
-  // 2 nút bịt hốc vít (như robot): côn khớp mép vát 0,4 của hốc (hở 0,05) rồi trụ r cb - 0,1 có 3 gân ép, dày CAP.t; mặt
-  // ngoài phẳng mặt nắp, in mặt ngoài xuống bàn
-  const capRc = LSCREW.cb - 0.1, capRh = LSCREW.cb * Math.cos(Math.PI / 32)
-  const caps = Manifold.union(L.lidPosts.map(([x, y]) => {
-    const ext2 = (cs, a, b) => ext(cs, -D - b, -D - a)
-    return ribbedPin(ext2, CrossSection.circle(capRc, 48).translate([x, y]), roundRibs(x, y, capRc, capRh, [90, 210, 330]), -CAP.t, -0.4 + 0.01)
-      .add(cylZ(x, y, LSCREW.cb + 0.4 - 0.05, -D, -D + 0.4, 48, LSCREW.cb - 0.05))
-  }))
   // chốt đuôi: giọt nước nằm ngang trên vách hông đuôi của vỏ trước (mũi về +z: phía treo khi in vỏ trước úp mặt)
   const tailPegR = 1.2, tailPegLen = 2.4
   // (08/12/2026: 3 gân ép, đầu chốt ở ngoài; mũi giọt nước 180° không có gân)
@@ -1998,8 +1961,34 @@ function buildModel(wasm, key, side = 1, opts = {}) {
   const Y = L.bay, bayBox = box(Y.x0, Y.x1, Y.y0, Y.y1, Y.z0, Y.z1), lx = (Y.x0 + Y.x1) / 2, ly = (Y.y0 + Y.y1) / 2
   const cell = box(lx - L.lipo.l / 2, lx + L.lipo.l / 2, ly - L.lipo.w / 2, ly + L.lipo.w / 2, Y.z0, Y.z0 + L.lipo.d)
   const C18 = BAY.cell, cell18650 = Manifold.cylinder(C18.l, C18.d / 2, C18.d / 2, 48, true).rotate([0, 90, 0]).translate([lx, ly, Y.z0 + C18.d / 2])
-  return { L, front, back, lidRibs, lidPlain, caps, mask, ears: Manifold.union(ears), innerEars: Manifold.union(innerEars), paws: Manifold.union(paws), beans: Manifold.union(beans), beanPrint, beanAt, bean,
-    tail, whiskers, whiskerPrint: wOne, plungers, micTube, trim: atPort(tr.trim), receptacle: atPort(usbReceptacle(wasm, usbT.usb)), plugMetal, plugBody, cell, cell18650, bayBox, tr, body, flatFace, flatBack }
+  // 4 vấu chặn nắp ở 4 góc trong vách vỏ trước (STOP, 08/12/2026 như case-tivi): mặt vấu ở đầu váy zS, rộng padD từ
+  // lòng vách (khe nắp + váy), nằm ngoài hình chiếu mọi thứ lồng qua lỗ lưng (mạch thả lệch về phía không cổng rồi mới
+  // trượt cổng vào lỗ hông: hình chiếu mạch kéo tới vách bên không cổng)
+  const LAYER = 0.2, zS = zP + LR.lip, padD = lidIn - Li + LR.skirt
+  const IN = { x0: L.xL + wall, x1: L.xR - wall, y0: L.yB + wall, y1: L.yT - wall }
+  const slideCs = side < 0 ? CrossSection.square([IN.x1, B.h]) : CrossSection.square([B.w - IN.x0, B.h]).translate([IN.x0, 0])
+  const deep = back.trimByPlane([0, 0, 1], zS + 0.01)
+  const receptacle = atPort(usbReceptacle(wasm, usbT.usb))
+  const envCs = CrossSection.union([mask.project(), slideCs, receptacle.project(), micTube.project(), plungers.project(), bayBox.project(), deep.project()])
+    .offset(STOP.clr, 'Round', 2, 32)
+  const cornerCs = CrossSection.union([[IN.x0, IN.y0, 1, 1], [IN.x1, IN.y0, -1, 1], [IN.x0, IN.y1, 1, -1], [IN.x1, IN.y1, -1, -1]]
+    .map(([x, y, sx, sy]) => CrossSection.square([STOP.size, STOP.size]).translate([sx > 0 ? x : x - STOP.size, sy > 0 ? y : y - STOP.size])))
+  const band = w => INL.offset(0.3, 'Round', 2, SEG).subtract(INL.offset(-w, 'Round', 2, SEG))
+  const h = STOP.min / 2, padCs = band(padD).intersect(cornerCs).subtract(envCs).offset(-h, 'Round', 2, 32).offset(h, 'Round', 2, 32)
+  // mép vấu đứng thẳng 3 lớp rồi bậc 45° về vách (vỏ trước in úp mặt: không treo); mỗi bậc nằm gọn trong bậc trước
+  const stopPads = []
+  let prev = padCs
+  stopPads.push(ext(padCs, zS, zS + 3 * LAYER))
+  for (let k = 1; padD - k * LAYER > 0.3; k++) {
+    const cs = padCs.intersect(band(padD - k * LAYER)).offset(-h, 'Round', 2, 32).offset(h, 'Round', 2, 32).intersect(prev.offset(-0.02, 'Round', 2, 32))
+    if (cs.area() < 0.01) break
+    stopPads.push(ext(cs, zS + (k + 2) * LAYER - 0.01, zS + (k + 3) * LAYER))
+    prev = cs
+  }
+  const pads = Manifold.union(stopPads).intersect(body)
+  front = front.add(pads)
+  return { L, front, back, lidRibs, lidPlain, mask, stopPads: pads, padCs, envCs, zS, ears: Manifold.union(ears), innerEars: Manifold.union(innerEars), paws: Manifold.union(paws), beans: Manifold.union(beans), beanPrint, beanAt, bean,
+    tail, whiskers, whiskerPrint: wOne, plungers, micTube, trim: atPort(tr.trim), receptacle, plugMetal, plugBody, cell, cell18650, bayBox, tr, body, flatFace, flatBack }
 }
 
 
@@ -2087,8 +2076,8 @@ const mats = {
 }
 const capMats = Object.fromEntries(ROLES.map(r => [r, new THREE.MeshBasicMaterial({ color: color(darker(curColor[r], 0.72)), side: THREE.BackSide, clippingPlanes: clip })]))
 
-const KEYS = ['mask', 'front', 'back', 'caps', 'ears', 'innerEars', 'paws', 'beans', 'tail', 'whiskers', 'trim', 'plungers', 'micTube', 'board', 'speaker', 'cell', 'switch', 'screws', 'wires', 'cable']
-const ROLE = { mask: 'cream', front: 'body', back: 'body', caps: 'body', ears: 'body', innerEars: 'pink', paws: 'cream', beans: 'pink', tail: 'body', whiskers: 'brown', trim: 'cream', plungers: 'cream', micTube: 'cream' }
+const KEYS = ['mask', 'front', 'back', 'ears', 'innerEars', 'paws', 'beans', 'tail', 'whiskers', 'trim', 'plungers', 'micTube', 'board', 'speaker', 'cell', 'switch', 'screws', 'wires', 'cable']
+const ROLE = { mask: 'cream', front: 'body', back: 'body', ears: 'body', innerEars: 'pink', paws: 'cream', beans: 'pink', tail: 'body', whiskers: 'brown', trim: 'cream', plungers: 'cream', micTube: 'cream' }
 const root = new THREE.Group(); scene.add(root)
 const holders = Object.fromEntries(KEYS.map(k => { const g = new THREE.Group(); root.add(g); return [k, g] }))
 let pickable = []
@@ -2210,8 +2199,8 @@ function build(key) {
   const ps = Math.sign(bt[0] - lx) || 1, xe = lx + ps * Lp.l / 2, xc = xe - ps * pcm, xa = lx - ps * Lp.l / 2
   box('cell', 'cell', mats.cell, Math.min(xa, xc), Math.max(xa, xc), ly - Lp.w / 2, ly + Lp.w / 2, Y.z0, Y.z0 + Lp.d)
   box('cell', 'cell', mats.smd, Math.min(xc, xe), Math.max(xc, xe), ly - Lp.w / 2 + 1, ly + Lp.w / 2 - 1, Y.z0 + 1, Y.z0 + Lp.d - 1)
-  // 4 vít M3×6 mạch: đầu trên mặt sau mạch; 2 vít M3×10 nắp: đầu trong hốc nắp, dưới nút bịt
-  for (const [x, y, zf, len] of [...B.holes.map(([x, y]) => [x, y, zBB, SCREW.len]), ...L.lidPosts.map(([x, y]) => [x, y, -L.D + L.cbD, LSCREW.len])]) {
+  // 4 vít M3×6 mạch: đầu trên mặt sau mạch
+  for (const [x, y, zf, len] of [...B.holes.map(([x, y]) => [x, y, zBB, SCREW.len])]) {
     add('screws', 'screws', cylG(2.75, 3, 'z', 28), mats.metal, x, y, zf - 1.5)
     add('screws', 'screws', cylG(0.9, 0.2, 'z', 6), mats.black, x, y, zf - 3.05)
     add('screws', 'screws', cylG(1.5, len, 'z', 16), mats.metal, x, y, zf + len / 2)
@@ -2247,8 +2236,7 @@ function build(key) {
   Object.assign(NAMES, {
     mask: ['Mặt nạ kem', 'in rời màu kem, vành sau xuống bàn; lồng vào vỏ trước từ phía trong, kính màn đè lên vành sau nên không cần keo; lỗ mic Ø1,5, hốc cắm ống mic sau vành'],
     front: ['Vỏ trước (mặt mèo + thân)', `in úp mặt xuống bàn; thân liền một khối tới lưng (không rãnh chia ở hông), lỗ nắp lưng trên mặt lưng; ô mặt nạ, 4 trụ giữ mạch (vít M3×6), 2 trụ vít nắp ở nóc, lỗ chốt tai / chân / ria, khung công tắc dưới đáy, lỗ viền cổng sạc hông ${sideName()}, 2 chốt đuôi hông ${tailName()}; mép bo ${nf(L.Rf)} kiểu giọt nước`],
-    back: ['Vỏ sau (nắp lưng)', `in úp lưng xuống bàn; tấm lọt lỗ sau lưng vỏ trước (đường ghép nằm trên mặt lưng), khuôn ôm loa (loa phát ra sau), lưới sọc dọc, 2 lỗ đẩy loa, 2 ống chốt RESET / BOOT, vùng pin trống dưới đáy; váy 1,3 quanh mép có 6 gân ép, 2 trụ vít ngắn ở nóc (hốc đầu vít sâu ${nf(L.cbD)}), khe nạy giữa mép dưới`],
-    caps: ['2 nút bịt vít', `in rời màu thân, mặt ngoài xuống bàn; Ø${nf(2 * (LSCREW.cb + 0.35))}, dày ${nf(CAP.t)}, 3 gân ép; ấn vào 2 hốc đầu vít nắp, phẳng mặt lưng, cách đầu vít 0,2. Cạy bằng mũi dao nhỏ`],
+    back: ['Vỏ sau (nắp lưng)', `in úp lưng xuống bàn; tấm lọt lỗ sau lưng vỏ trước (đường ghép nằm trên mặt lưng), khuôn ôm loa (loa phát ra sau), lưới sọc dọc, 2 lỗ đẩy loa, 2 ống chốt RESET / BOOT, vùng pin trống dưới đáy; váy 1,3 quanh mép có 6 gân ép, không vít, đầu váy tì 4 vấu chặn ở góc vỏ trước, khe nạy giữa mép dưới`],
     ears: ['2 tai', `in rời màu thân, nằm úp lưng (mép trước bo tròn, mép sau vát 45°); 2 chốt giọt nước có gân ép mỗi tai cắm xuống đỉnh thân; hốc lòng tai sâu 2`],
     innerEars: ['2 lòng tai', 'in rời màu hồng, dày 1,6; 3 gân ép trên mép, ấn vào hốc trước tai, thấp hơn mặt tai 0,4'],
     paws: ['2 chân trước', 'in rời màu kem, đáy phẳng xuống bàn (nửa ê-líp, không treo); 2 chốt giọt nước có gân ép mỗi chân cắm vào chân mặt; 3 lỗ đệm ngón'],
@@ -2269,7 +2257,7 @@ function build(key) {
     switch: ['Công tắc gạt SS12D00G2', `thân ${SW.l} × ${SW.w} × ${SW.h} mm trong khung dưới đáy giữa 2 chân (nhỏ keo nến); cần gạt trong hốc lõm, cách mặt bàn ${nf(SW.wall - SW.leverH)} mm; nối tiếp dây dương pin (gạt OFF thì cắm USB không sạc pin)`],
     micTube: ['Ống dẫn tiếng mic', `in rời màu kem, đứng; Ø${2 * MIC.r} lòng Ø${2 * MIC.bore}, cắm vào hốc sau vành mặt nạ, đầu kia cách mic trên mạch ${nf(M.micTube.boundingBox().min[2] - zBF)} mm`],
     plungers: ['Chốt RESET / BOOT (2)', `in rời màu kem, nằm trên mặt phẳng; thân chạy trong ống, vai tì mặt trong nắp lưng nên không rơi; đầu nổi ${nf(L.btn.out)} mm sau lưng. Trên: RST, dưới: BOOT`],
-    screws: [`4 vít M3×${SCREW.len} + 2 vít M3×${LSCREW.len}`, `M3×${SCREW.len}: từ sau mạch qua lỗ mạch, ăn ${SCREW.bite} mm vào trụ vỏ trước. M3×${LSCREW.len}: qua đáy hốc ${nf(LSCREW.floor)} mm của trụ nắp, ăn ${LSCREW.bite} mm vào trụ nóc vỏ trước; hốc sâu ${nf(L.cbD)}, có nút bịt`], wires: ['Dây loa, dây pin', 'loa vào đầu SPEAKER; pin: dây dương qua công tắc, cả hai vào đầu BAT'],
+    screws: [`4 vít M3×${SCREW.len}`, `từ sau mạch qua lỗ mạch, ăn ${SCREW.bite} mm vào trụ vỏ trước`], wires: ['Dây loa, dây pin', 'loa vào đầu SPEAKER; pin: dây dương qua công tắc, cả hai vào đầu BAT'],
   })
   afterBuild(key)
 }
@@ -2324,7 +2312,6 @@ function go(view, instant) {
 const GROUPS = [
   { key: 'front', name: 'Vỏ trước (mặt mèo)', note: () => `in 3D màu thân · ${nf(vol.front)} cm³`, color: () => curColor.body },
   { key: 'back', name: 'Nắp lưng có lưới loa', note: () => `in 3D màu thân · ${nf(vol.back)} cm³ · 6 gân ép + 2 vít`, color: () => curColor.body },
-  { key: 'caps', name: '2 nút bịt vít', note: () => 'in 3D màu thân · ấn phẳng mặt lưng', color: () => curColor.body },
   { key: 'ears', name: '2 tai', note: () => `in 3D màu thân · ${nf(vol.ears)} cm³`, color: () => curColor.body },
   { key: 'tail', name: 'Đuôi', note: () => `in 3D màu thân · ${nf(vol.tail)} cm³`, color: () => curColor.body },
   { key: 'mask', name: 'Mặt nạ', note: () => `in 3D màu kem · ${nf(vol.mask)} cm³`, color: () => curColor.cream },
@@ -2339,7 +2326,7 @@ const GROUPS = [
   { key: 'speaker', name: 'Loa hộp', note: () => `của kit · ${SPK.w} × ${SPK.h} × ${SPK.d} mm · phát ra sau`, color: () => '#1b1c1e' },
   { key: 'cell', name: 'Pin', note: () => `LiPo tối đa ${L.lipo.d} × ${L.lipo.w} × ${L.lipo.l} · hoặc 18650 · dán băng keo 2 mặt`, color: () => '#2f6fde' },
   { key: 'switch', name: 'Công tắc SS12D00G2', note: () => 'dưới đáy giữa 2 chân; ngắt dây dương pin', color: () => '#c3c6cc' },
-  { key: 'screws', name: `4 vít M3×${SCREW.len} + 2 vít M3×${LSCREW.len}`, note: () => 'đầu trụ: mạch, nắp lưng', color: () => '#c3c6cc' },
+  { key: 'screws', name: `4 vít M3×${SCREW.len}`, note: () => 'đầu trụ: bắt mạch', color: () => '#c3c6cc' },
   { key: 'wires', name: 'Dây loa, dây pin', note: () => 'vào đầu SPEAKER, BAT', color: () => '#c0392b' },
   { key: 'cable', name: 'Dây sạc USB-C (minh hoạ)', note: () => `đầu dây ${nf(PLUG.w)} × ${nf(PLUG.h)} mm cắm hết vào cổng`, color: () => '#2a2c30', off: true },
 ]
@@ -2399,7 +2386,7 @@ function setColor(i) {
 $('colors').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setColor(+b.dataset.i) })
 
 // ---------- góc nhìn ----------
-const INSIDE_HIDE = ['back', 'caps', 'screws']
+const INSIDE_HIDE = ['back', 'screws']
 let insideHid = false
 document.addEventListener('change', e => { if (INSIDE_HIDE.some(k => e.target.id === 'show-' + k) && e.isTrusted) insideHid = false })
 $('views').addEventListener('click', e => {
@@ -2413,7 +2400,7 @@ $('views').addEventListener('click', e => {
 
 // ---------- tách lớp (theo thứ tự lắp, dọc trục trước sau) ----------
 const EXP = { mask: [0, 0, 55], front: [0, 0, 28], whiskers: [0, 0, 48], paws: [0, -6, 52], beans: [0, -2, 62], ears: [0, 26, 28], innerEars: [0, 30, 40],
-  board: [0, 0, 0], micTube: [0, 0, 14], switch: [0, -16, 28], speaker: [0, 0, -26], cell: [0, -8, -34], back: [0, 0, -50], caps: [0, 0, -58], tail: [-26, 0, 28], plungers: [0, 0, -66], screws: [0, 0, -78],
+  board: [0, 0, 0], micTube: [0, 0, 14], switch: [0, -16, 28], speaker: [0, 0, -26], cell: [0, -8, -34], back: [0, 0, -50], tail: [-26, 0, 28], plungers: [0, 0, -66], screws: [0, 0, -78],
   trim: [30, 0, 28], cable: [60, 0, 28] }
 const explode = $('explode'), explodeOut = $('explodeOut')
 function setExplode() {
@@ -2489,7 +2476,7 @@ function afterBuild(key2) {
   const Ht = BB.max.y, dW = BB.max.x - BB.min.x, dD = BB.max.z - BB.min.z
   $('title').firstChild.textContent = `Vỏ mèo con ${B.inch}″ cho ${B.name}`
   document.title = `Vỏ mèo con ${B.inch}″`
-  $('headSpec').textContent = `${nf(dW)} × ${nf(Ht)} × ${nf(dD)} mm (cả tai, chân, ria, đuôi) · 24 mảnh in, 4 màu · 4 vít M3×6 + 2 vít M3×10 · ~${grams} g nhựa`
+  $('headSpec').textContent = `${nf(dW)} × ${nf(Ht)} × ${nf(dD)} mm (cả tai, chân, ria, đuôi) · 22 mảnh in, 4 màu · 4 vít M3×6 · ~${grams} g nhựa`
   const SPECS = [
     ['Kích thước', `thân ${nf(L.W)} × ${nf(L.H)} × ${L.D} mm (góc trên bo ${nf(L.rTop)}, góc dưới ${nf(L.rBot)}, mép trước bo ${nf(L.Rf)}, mép sau ${nf(L.Rb)}); cả tai, chân, ria, đuôi ${nf(dW)} × ${nf(Ht)} × ${nf(dD)} mm`],
     ['Mặt', `mặt nạ kem bản ${nf(L.ring)} quanh ô ${nf(L.fw.x1 - L.fw.x0)} × ${nf(L.fw.y1 - L.fw.y0)} mm, nổi ${nf(L.rise)}, mép bo; lỗ mic Ø1,5 trên mặt nạ; 2 ria nâu 3 sợi; 3 sọc khắc trên đầu`],
@@ -2501,9 +2488,9 @@ function afterBuild(key2) {
     ['Công tắc', `SS12D00G2 dưới đáy giữa 2 chân trước: khung giữ, cần gạt trong hốc lõm ${SW.recessL} × ${SW.recessW}, cách mặt bàn ${nf(SW.wall - SW.leverH)}; OFF thì cắm USB không sạc pin`],
     ['Thẻ nhớ', `không có khe: ổ thẻ cách mặt đáy ${nf(-L.yB)} mm (vùng pin bên dưới), thẻ không được dẫn thẳng vào ổ; cắm thẻ trước khi lắp mạch`],
     ['RESET / BOOT', `2 chốt in rời bấm từ lưng vỏ (như vỏ tivi): đầu nổi ${nf(L.btn.out)}; trên RST, dưới BOOT`],
-    ['Đóng vỏ', `mạch: 4 vít M3×${SCREW.len} từ sau mạch, ăn ${SCREW.bite} mm vào trụ vỏ trước. Nắp lưng (mang pin): váy có 6 gân ép + 2 vít M3×${LSCREW.len} ở nóc (ăn ${LSCREW.bite} mm vào 2 trụ của vỏ trước), 2 nút bịt in rời phẳng mặt lưng; khe nạy giữa mép dưới`],
+    ['Đóng vỏ', `mạch: 4 vít M3×${SCREW.len} từ sau mạch, ăn ${SCREW.bite} mm vào trụ vỏ trước. Nắp lưng (mang pin): ấn vào lỗ lưng, 6 gân ép trên váy giữ, không vít; đầu váy tì 4 vấu chặn ở 4 góc vỏ trước nên mặt nắp phẳng mặt lưng; khe nạy giữa mép dưới`],
     ['Nhựa', `cam: vỏ trước ${nf(vol.front)}, nắp lưng ${nf(vol.back)}, tai ${nf(vol.ears)}, đuôi ${nf(vol.tail)} cm³; kem: mặt nạ ${nf(vol.mask)}, chân ${nf(vol.paws)} cm³; hồng, nâu dưới 1,5 cm³; ≈${grams} g PLA hoặc PETG`],
-    ['In', 'đầu 0,4, không cần support: vỏ trước úp mặt, nắp lưng úp lưng, mặt nạ vành sau xuống, tai nằm úp lưng, chân đáy xuống, đuôi mặt phẳng xuống, ria mặt ngoài xuống, đệm ngón đứng, nút bịt mặt ngoài xuống'],
+    ['In', 'đầu 0,4, không cần support: vỏ trước úp mặt, nắp lưng úp lưng, mặt nạ vành sau xuống, tai nằm úp lưng, chân đáy xuống, đuôi mặt phẳng xuống, ria mặt ngoài xuống, đệm ngón đứng'],
   ]
   $('specs').innerHTML = SPECS.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')
   refreshParts(); makeViews(); makeDims()
