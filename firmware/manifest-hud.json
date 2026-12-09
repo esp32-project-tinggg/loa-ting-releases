@@ -2,7 +2,7 @@
   "name": "Loa Ting HUD",
   "family": "full",
   "variant": "hud",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "board": "es3c28p",
   "screen": "2.8in",
   "available": true,
@@ -10,35 +10,35 @@
   "flash_size": "16MB",
   "parts": [
     {
-      "file": "2.1.0-hud/bootloader.bin",
+      "file": "2.2.0-hud/bootloader.bin",
       "address": "0x0",
       "size": 15648,
       "sha256": "1fdc05fc09c8fc736e58fec7b0b7af51d56ed05f9d07b754c4c7f8c6dbf1357f",
       "update": false
     },
     {
-      "file": "2.1.0-hud/partition-table.bin",
+      "file": "2.2.0-hud/partition-table.bin",
       "address": "0x8000",
       "size": 3072,
       "sha256": "218d4ab9f2b6d1e4db3d702069d4f499d530be95fcd33857e6ea5d0dab223f5b",
       "update": false
     },
     {
-      "file": "2.1.0-hud/ota_data_initial.bin",
+      "file": "2.2.0-hud/ota_data_initial.bin",
       "address": "0xd000",
       "size": 8192,
       "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
       "update": true
     },
     {
-      "file": "2.1.0-hud/loa-ting-hud-es3c28p-2.8in-2.1.0.bin",
+      "file": "2.2.0-hud/loa-ting-hud-es3c28p-2.8in-2.2.0.bin",
       "address": "0x20000",
-      "size": 3492384,
-      "sha256": "a0630cb8c2ba4e0b0e174e7f80909adfbe55c80c9a07e68932242f14d02cf36d",
+      "size": 3550448,
+      "sha256": "efc3053dacbeed3ae781b5d85d022d86d0f86d6429de35f43ea65b9d2203bb5d",
       "update": true
     },
     {
-      "file": "2.1.0-hud/generated_assets.bin",
+      "file": "2.2.0-hud/generated_assets.bin",
       "address": "0x800000",
       "size": 5055616,
       "sha256": "c0feb365eae85620418c5af6050b4680e5127af5f0df00d08f4ed5ed4f5e2d18",
