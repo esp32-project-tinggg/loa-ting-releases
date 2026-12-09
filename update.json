@@ -1,9 +1,10 @@
 {
-  "version": "2.0.0",
-  "url": "https://github.com/small-project-mmo/loa-ting-releases/releases/download/v2.0.0/loa-ting-es3c28p-2.8in-2.0.0.bin",
-  "size": 3382176,
+  "version": "2.2.0",
+  "url": "https://github.com/small-project-mmo/loa-ting-releases/releases/download/v2.2.0/loa-ting-es3c28p-2.8in-2.2.0.bin",
+  "size": 3515792,
+  "assets": "https://github.com/small-project-mmo/loa-ting-releases/releases/download/v2.2.0/generated_assets.bin",
   "notes": {
-    "vi": "Kích hoạt bằng mã 6 số: sau khi cập nhật, loa hiện mã, gõ mã ở my.tinggg.app (Loa, Thêm loa) là chạy tiếp. Loa dùng làm HUD ô tô: đừng cập nhật, nạp bản HUD ở tinggg.app/flash.",
-    "en": "Activation with a 6-digit code: after the update the speaker shows a code, enter it at my.tinggg.app (Speakers, Add) to go on. Car HUD speaker: don't update, flash the HUD build at tinggg.app/flash."
+    "vi": "Giao diện theo vỏ Tivi, Mèo, Rô-bốt. Ổn định hơn. Loa dùng làm HUD ô tô: đừng cập nhật, nạp bản HUD ở tinggg.app/flash.",
+    "en": "Case themes TV, Cat, Robot. More stable. Car HUD speaker: don't update, flash the HUD build at tinggg.app/flash."
   }
 }

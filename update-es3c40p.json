@@ -1,0 +1,10 @@
+{
+  "version": "2.2.0",
+  "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-es3c40p-4.0in-2.2.0.bin",
+  "size": 3621568,
+  "assets": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/generated_assets.bin",
+  "notes": {
+    "vi": "Giao diện theo vỏ Tivi, Mèo, Rô-bốt. Sau khi cập nhật, loa cần kích hoạt ở my.tinggg.app (Loa, Thêm loa).",
+    "en": "Case themes TV, Cat, Robot. After the update the speaker needs activating at my.tinggg.app (Speakers, Add)."
+  }
+}

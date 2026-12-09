@@ -1,9 +1,10 @@
 {
-  "version": "2.0.0",
-  "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.0.0/loa-ting-hud-es3c28p-2.8in-2.0.0.bin",
-  "size": 3469088,
+  "version": "2.2.0",
+  "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-hud-es3c28p-2.8in-2.2.0.bin",
+  "size": 3550448,
+  "assets": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/generated_assets.bin",
   "notes": {
-    "vi": "Kích hoạt bằng mã 6 số: sau khi cập nhật, loa hiện mã, gõ mã ở my.tinggg.app (Loa, Thêm loa) là chạy tiếp, không phải nhập khóa tay.",
-    "en": "Activation with a 6-digit code: after the update the speaker shows a code, enter it at my.tinggg.app (Speakers, Add) to go on, no key to type."
+    "vi": "Màn Biển báo: mọi biển phía trước trên một màn, tự đổi khi gặp từ 2 biển. Ổn định hơn.",
+    "en": "Signs layout: every sign ahead on one screen, switches by itself at 2 signs. More stable."
   }
 }

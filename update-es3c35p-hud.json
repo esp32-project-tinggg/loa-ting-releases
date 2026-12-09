@@ -1,0 +1,10 @@
+{
+  "version": "2.2.0",
+  "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-hud-es3c35p-3.5in-2.2.0.bin",
+  "size": 3676672,
+  "assets": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/generated_assets.bin",
+  "notes": {
+    "vi": "Màn Biển báo cho HUD. Sau khi cập nhật, loa cần kích hoạt ở my.tinggg.app (Loa, Thêm loa).",
+    "en": "Signs layout for the HUD. After the update the speaker needs activating at my.tinggg.app (Speakers, Add)."
+  }
+}
