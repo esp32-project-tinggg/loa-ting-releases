@@ -2,7 +2,7 @@
   "name": "Loa Ting Lite",
   "family": "lite",
   "variant": "desk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "board": "cyd35r",
   "screen": "3.5in",
   "available": true,
@@ -10,24 +10,24 @@
   "flash_size": "4MB",
   "parts": [
     {
-      "file": "1.0.0-lite-cyd35r/bootloader.bin",
+      "file": "1.1.0-lite-cyd35r/bootloader.bin",
       "address": "0x1000",
       "size": 18336,
-      "sha256": "0ea53365f9ec1476ee03ced3ca10253bfbe3e35d6df0759188d9e05fae45757e",
+      "sha256": "8303520acfd93a0c4b421d935c9c4858942000e27357d4e2d8a98b87c46d532c",
       "update": false
     },
     {
-      "file": "1.0.0-lite-cyd35r/partition-table.bin",
+      "file": "1.1.0-lite-cyd35r/partition-table.bin",
       "address": "0x8000",
       "size": 3072,
       "sha256": "68717d8d48cda93ec146d1afff95c63a85d26d0968bfef2e2a737eaee632cb78",
       "update": true
     },
     {
-      "file": "1.0.0-lite-cyd35r/app.bin",
+      "file": "1.1.0-lite-cyd35r/app.bin",
       "address": "0x10000",
-      "size": 2255280,
-      "sha256": "c5b65f62cabe802d953b5dd52deb6a16baeb27f5a0f59635f6e3dd185cd0f577",
+      "size": 2217264,
+      "sha256": "327530f24a06f1cdcdc648aac148ac78afba4bf925cd217a7f4992a40905f132",
       "update": true
     }
   ]

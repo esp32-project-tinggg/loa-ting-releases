@@ -2,7 +2,7 @@
   "name": "Loa Ting Lite HUD",
   "family": "lite",
   "variant": "hud",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "board": "cyd28",
   "screen": "2.8in",
   "available": true,
@@ -10,24 +10,24 @@
   "flash_size": "4MB",
   "parts": [
     {
-      "file": "1.0.0-lite-hud-cyd28/bootloader.bin",
+      "file": "1.1.0-lite-hud-cyd28/bootloader.bin",
       "address": "0x1000",
       "size": 18336,
-      "sha256": "600b34b7fb742c5e930515596c1b805deb4f80eb3f113f4e07da726d5e3eea04",
+      "sha256": "935be7c689340a8fbd051b50510537a4f6d46c0debcd08c5cca260c84b1d29b2",
       "update": false
     },
     {
-      "file": "1.0.0-lite-hud-cyd28/partition-table.bin",
+      "file": "1.1.0-lite-hud-cyd28/partition-table.bin",
       "address": "0x8000",
       "size": 3072,
       "sha256": "68717d8d48cda93ec146d1afff95c63a85d26d0968bfef2e2a737eaee632cb78",
       "update": true
     },
     {
-      "file": "1.0.0-lite-hud-cyd28/app.bin",
+      "file": "1.1.0-lite-hud-cyd28/app.bin",
       "address": "0x10000",
-      "size": 2068960,
-      "sha256": "f2c8a16382b8cabbe2b1a76751e7ec944d8ef106d599d4e2dbd84b7ada8b20f7",
+      "size": 2053936,
+      "sha256": "ecdb48f46027f125792b98b1036fc5f6f2081d22a448375ab6fb45d033d09875",
       "update": true
     }
   ]
