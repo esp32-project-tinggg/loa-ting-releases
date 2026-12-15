@@ -6,7 +6,7 @@ import{a as e,i as t,n,o as r,r as i}from"./campaign._5dYWnwR.js";import{a,r as 
           <dt>${a(i.bank)}</dt><dd><span class="cp-acc">${a(i.account)}</span><button type="button" class="cp-copy" data-copy="${a(i.account)}">Chép</button></dd>
           <dt>Chủ tài khoản</dt><dd>${a(i.holder)}</dd>
         </dl>
-        <p class="cp-hint">Quét bằng app ngân hàng, tự nhập số tiền, giữ nguyên nội dung.</p>
+        <p class="cp-hint">Quét bằng app ngân hàng, tự nhập số tiền. Muốn hiện tên thì ghi thêm sau mã, ví dụ <b>${a(i.note)} Nguyen An</b>.</p>
       </aside>`:``;return`<article class="cp-card${o?``:` cp-past`}" id="${a(i.code)}">
       <div class="cp-main">
         ${c}
